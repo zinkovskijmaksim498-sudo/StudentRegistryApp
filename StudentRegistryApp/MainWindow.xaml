@@ -1,0 +1,56 @@
+<Window x:Class="StudentRegistryApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:StudentRegistryApp"
+        Title="Лабораторна робота №5: Реєстр студентів" WindowStartupLocation="CenterScreen" Width="950" Height="600">
+    <Window.DataContext>
+        <local:MainViewModel />
+    </Window.DataContext>
+    <DockPanel Margin="10">
+        <StackPanel DockPanel.Dock="Left" Background="#F8F9FA" Width="200" Margin="0,0,10,0">
+            <TextBlock Text="Ім'я" />
+            <TextBox Text="{Binding Name}" />
+            <TextBlock Text="Вік, років" />
+            <TextBox Text="{Binding Age}" />
+            <TextBlock Text="Маса, кг" />
+            <TextBox Text="{Binding Mass}" />
+            <TextBlock Text="Оцінки (1–5)" />
+            <TextBox Text="{Binding Marks}" />
+            <Button Content="Додати" Command="{Binding AddCommand}" />
+            <Button Content="Зберегти зміни" Command="{Binding UpdateCommand}" />
+            <Button Content="Вилучити" Command="{Binding RemoveCommand}" />
+            <Button Content="Зберегти у JSON" Command="{Binding SaveCommand}" />
+            <Button Content="Завантажити з JSON" Command="{Binding LoadCommand}" />
+        </StackPanel>
+        <UniformGrid DockPanel.Dock="Top" Columns="3">
+            <StackPanel Margin="0,0,8,0">
+                <TextBlock Text="Пошук за ім'ям" />
+                <TextBox Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}" />
+            </StackPanel>
+            <StackPanel Margin="0,0,8,0">
+                <TextBlock Text="Мінімальний середній бал" />
+                <TextBox Text="{Binding MinAverage, UpdateSourceTrigger=PropertyChanged}" />
+            </StackPanel>
+            <StackPanel>
+                <TextBlock Text="Сортування (name, age, mass, mark)" />
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Content="OK" Command="{Binding SortCommand}" Margin="4,0,0,18" />
+                    <ComboBox IsEditable="True" ItemsSource="{Binding SortKeys}" Text="{Binding SortKey}" Margin="0,0,0,18" />
+                </DockPanel>
+            </StackPanel>
+        </UniformGrid>
+        <TextBlock DockPanel.Dock="Bottom" Text="{Binding Status}" TextWrapping="Wrap" />
+        <TextBlock DockPanel.Dock="Bottom" Text="{Binding Summary}" TextWrapping="Wrap" />
+        <DataGrid ItemsSource="{Binding View}" SelectedItem="{Binding Selected}" IsReadOnly="True"
+                  AutoGenerateColumns="False" CanUserSortColumns="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Id" Binding="{Binding Id, Mode=OneWay}" />
+                <DataGridTextColumn Header="Ім'я" Binding="{Binding Name, Mode=OneWay}" Width="*" />
+                <DataGridTextColumn Header="Вік, р." Binding="{Binding Age, Mode=OneWay}" />
+                <DataGridTextColumn Header="Маса, кг" Binding="{Binding Mass, Mode=OneWay, StringFormat=0.0}" />
+                <DataGridTextColumn Header="Оцінки" Binding="{Binding MarksText, Mode=OneWay}" Width="*" />
+                <DataGridTextColumn Header="Середній бал" Binding="{Binding AverageMark, Mode=OneWay, StringFormat=0.00}" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>
